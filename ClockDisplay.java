@@ -79,7 +79,17 @@ public class ClockDisplay
      */
     private void updateDisplay()
     {
-        displayString = hours.getDisplayValue() + ":" + 
+        if(hours.getValue() > 11)
+        {
+            hours.setValue(hours.getValue()%12);
+            displayString = hours.getDisplayValue() + ":" + 
                         minutes.getDisplayValue();
+        }
+        
+        else
+        {
+            displayString = hours.getDisplayValue() + ":" + 
+                        minutes.getDisplayValue();
+        }
     }
 }
