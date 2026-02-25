@@ -1,17 +1,15 @@
 
 /**
  * The ClockDisplay class implements a digital clock display for a
- * European-style 24 hour clock. The clock shows hours and minutes. The 
- * range of the clock is 00:00 (midnight) to 23:59 (one minute before 
- * midnight).
+ * European-style 12 hour clock. The clock shows hours and minutes. The 
+ * range of the clock is 00:00 to 11:59.
  * 
  * The clock display receives "ticks" (via the timeTick method) every minute
  * and reacts by incrementing the display. This is done in the usual clock
  * fashion: the hour increments when the minutes roll over to zero.
  * 
- * @author Michael Kölling and David J. Barnes
- * @version 2016.02.29
- * British 
+ * @author Cristian Solis
+ * @version 2026.02.24 
  */
 public class ClockDisplay
 {
@@ -76,6 +74,8 @@ public class ClockDisplay
     
     /**
      * Update the internal string that represents the display.
+     * Uses a if/else statement to check if hours is bigger then 12. If so uses remainder
+     * to make sure our hour is between 0 and 11 and if not just prints it out like normal.
      */
     private void updateDisplay()
     {
